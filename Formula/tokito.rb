@@ -5,8 +5,8 @@
 class Tokito < Formula
   desc "AI-assisted desktop schematic studio"
   homepage "https://tokito.dev"
-  url "https://github.com/TokitoAI/homebrew-tokito/releases/download/v0.0.18/tokito-v0.0.18-macos-universal.tar.gz"
-  sha256 "41360044cc20a3c30981e3e9f7dbcf7f973d12b56c2cdd8691f9561be25a0a2d"
+  url "https://github.com/TokitoAI/homebrew-tokito/releases/download/v0.0.19/tokito-v0.0.19-macos-universal.tar.gz"
+  sha256 "791be46c149022e875cd1b37f8c3eb33990b58e052b125e66328299e418ba7d9"
   license "MIT"
 
   def install
