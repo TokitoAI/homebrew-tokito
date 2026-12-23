@@ -7,32 +7,10 @@
 #
 # pipeline.yml (CI: ruby -c + formula URL/sha256/archive checks) is uploaded
 # on every build. It replaces .github/workflows/ci.yml, which is deleted.
-# release.yml is uploaded only on a tag build. This tap does not publish
-# from CI; the tag pipeline re-verifies the formula against that tag.
-#
-# The tag/no-tag decision lives here, in bash, and not as
-# `if: build.tag != null` on steps inside a checked-in pipeline.yml, for
-# the same reason tokito-api's upload.sh gives: that conditional's exact
-# semantics were never verified, and on two real tag builds the gated
-# steps silently failed to appear.
+# This tap does not publish from CI, and it has no tag pipeline: promotion
+# creates the GitHub Release and tag first, then opens the formula PR, so a
+# tag build would still see the previous formula URL. verify_formula.py
+# already ties the formula URL to the archive hash.
 set -euo pipefail
 
 buildkite-agent pipeline upload .buildkite/pipeline.yml
-
-if [ -n "${BUILDKITE_TAG:-}" ]; then
-  echo "--- :label: BUILDKITE_TAG=${BUILDKITE_TAG} — uploading release pipeline"
-  buildkite-agent pipeline upload .buildkite/release.yml
-
-  buildkite-agent annotate --style info --context "release-decision" <<EOF || true
-**Tag build: \`${BUILDKITE_TAG}\`.** Release pipeline uploaded — this tap
-does not publish from CI. The tag step re-runs the Linux formula checks
-and requires the formula URL version to match this tag.
-EOF
-else
-  echo "--- :label: no tag on this build — CI only"
-
-  buildkite-agent annotate --style info --context "release-decision" <<EOF || true
-No tag on this build (\`BUILDKITE_TAG\` unset). CI only — no release
-pipeline was uploaded.
-EOF
-fi

@@ -6,8 +6,9 @@
 #
 # ci.yml ran two jobs: Linux `verify-artifact` (ruby -c + verify_formula.py)
 # and macOS `brew-test` (style, audit, install, test). The Linux checks live
-# in ci.sh. The macOS Homebrew install/test cannot run on the Linux agents
-# and is a documented gap — see README.md.
+# in ci.sh. brew style / audit --strict --online / install / test run
+# manually on a Mac (Joel's laptop) before a formula PR is merged — see
+# README.md. This tap has no tag pipeline.
 
 agents:
   queue: "${TOKITO_CI_QUEUE:-linux}"

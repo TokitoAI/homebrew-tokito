@@ -3,10 +3,10 @@
 #   ruby -c Formula/tokito.rb
 #   python3 scripts/verify_formula.py
 #
-# The macOS `brew-test` job (brew style / audit / install / test) is not
-# ported: there is no macOS Buildkite agent, and this formula ships a
-# macOS universal binary. Linuxbrew in a container was not added — see
-# README.md.
+# The macOS `brew-test` job (brew style / audit --strict --online /
+# install / test) is not ported: there is no macOS Buildkite agent, and
+# this formula ships a macOS universal binary. Those checks run manually
+# on a Mac (Joel's laptop) before a formula PR is merged — see README.md.
 #
 # Buildkite agents have Docker, so CI runs the checks in digest-pinned
 # official images. The org's tokito-ci-linux image has python3 and no
