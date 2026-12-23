@@ -1,0 +1,19 @@
+# Buildkite equivalent of .github/workflows/ci.yml.
+#
+# Every command is a path to a script in this repository, never an inline
+# command: the agents run with no-command-eval=true, which refuses anything
+# else. See tokito-brain topics/ops/ci/buildkite-agents-and-clusters.md.
+#
+# ci.yml ran two jobs: Linux `verify-artifact` (ruby -c + verify_formula.py)
+# and macOS `brew-test` (style, audit, install, test). The Linux checks live
+# in ci.sh. The macOS Homebrew install/test cannot run on the Linux agents
+# and is a documented gap — see README.md.
+
+agents:
+  queue: "${TOKITO_CI_QUEUE:-linux}"
+
+steps:
+  - label: ":ruby: ci"
+    key: "required-ci"
+    command: .buildkite/steps/ci.sh
+    timeout_in_minutes: 10

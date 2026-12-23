@@ -36,9 +36,11 @@ TokitoAI/tokito/tokito` whitelists just this formula. Either is fine.
 ## Releases
 
 Formula updates are proposed as release-specific pull requests against this
-protected tap. CI downloads the macOS universal archive and checksum sidecar,
-requires both hashes to match the formula, rejects unsafe archive members, and
-performs a real Homebrew install/test on macOS before merge.
+protected tap. Buildkite CI (`.buildkite/`) downloads the macOS universal
+archive and checksum sidecar, requires both hashes to match the formula, and
+rejects unsafe archive members. A real Homebrew install/test still needs
+macOS; there is no macOS Buildkite agent, so that gate is a documented gap
+until one exists.
 
 This public repository also hosts the digest-identical desktop binary mirror.
 The source repository is private and is not an installation boundary; release
